@@ -1,4 +1,4 @@
-In order to use Flood behind a reverse proxy, you must be sure to forward all requests to Flood's node server.
+In order to use Flood behind a reverse proxy, you must be sure to forward all requests except static assets to Flood's node server.
 
 ## Served from a nested route
 
@@ -49,6 +49,36 @@ proxy_cache off;
 ```
 
 Note that these are only strictly required for the event stream, so if it poses problems you can set it only for the `/api/` location.
+
+
+## Static assets
+
+To improve performance, it is recommended to serve static assets directly:
+
+```nginx
+root /path-to-flood/server/assets;
+
+location ~ \.(png|json|xml|ico|html|svg) {
+}
+
+location /static {
+}
+```
+
+## HTTP Basic Auth
+
+https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication
+
+```
+satisfy any;
+allow 192.168.1.0/24; # Allows unauthenticated access from local network
+deny all;
+
+auth_basic "Private Server";
+auth_basic_user_file /etc/nginx/.passwords.list;
+```
+
+To avoid double authentication, use ```disableUsersAndAuth``` option of Flood.
 
 # ArchLinux - Install rTorrent, Flood and SFTP
 
