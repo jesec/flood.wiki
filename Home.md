@@ -5,6 +5,6 @@ Pages:
 + [[F.A.Q.]]
 + [[Install Flood with a service account|Install-flood-with-a-service-account]]
 + [[Troubleshooting]]
-+ [[Using Flood behind a reverse proxy|Using-Flood-behind-a-reverse-proxy]]
++ [[Using Flood behind a reverse proxy (Nginx)|Using-Flood-behind-a-reverse-proxy (Nginx)]]
 + [[Docker]]
 + [[Screenshots]]
