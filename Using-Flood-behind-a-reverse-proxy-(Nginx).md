@@ -26,7 +26,7 @@ location /flood/static {
 
 Your Flood config should contain the following value:
 ```javascript
-baseURI: '/flood'
+baseURI: '/flood/'
 ```
 
 ## Served from the root
