@@ -8,8 +8,19 @@ In the following configuration example, let's assume Flood is running at `127.0.
 
 Your nginx config should contain these rules:
 ```nginx
-location /flood/ {
-  proxy_pass http://127.0.0.1:3000/;
+location /flood {
+  proxy_pass http://127.0.0.1:3000/flood;
+}
+```
+
+To serve static assets directly from nginx:
+```nginx
+location ~ /flood/\.(png|json|xml|ico|html|svg) {
+  alias /path/to/flood/server/assets;
+}
+
+location /flood/static {
+  alias /path/to/flood/server/assets/static;
 }
 ```
 
@@ -17,8 +28,6 @@ Your Flood config should contain the following value:
 ```javascript
 baseURI: '/flood'
 ```
-
-**Note**: You _must_ [recompile static assets](https://github.com/jfurrow/flood#compiling-assets-and-starting-the-server) after changing the `baseURI` configuration option.
 
 ## Served from the root
 
@@ -28,6 +37,17 @@ Your nginx config should contain these rules:
 ```nginx
 location / {
   proxy_pass http://127.0.0.1:3000;
+}
+```
+
+To serve static assets directly from nginx:
+```nginx
+location ~ /\.(png|json|xml|ico|html|svg) {
+  alias /path/to/flood/server/assets;
+}
+
+location /static {
+  alias /path/to/flood/server/assets/static;
 }
 ```
 
@@ -49,21 +69,6 @@ proxy_cache off;
 ```
 
 Note that these are only strictly required for the event stream, so if it poses problems you can set it only for the `/api/` location.
-
-
-## Static assets
-
-To improve performance, it is recommended to serve static assets directly:
-
-```nginx
-root /path-to-flood/server/assets;
-
-location ~ \.(png|json|xml|ico|html|svg) {
-}
-
-location /static {
-}
-```
 
 ## HTTP Basic Auth
 
