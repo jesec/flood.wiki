@@ -1,7 +1,7 @@
 #### Flood usually has wide-ranging privileges to files.
 * NEVER run Flood with `root` or users with `NOPASSWD sudo` privilege. 
 * Prohibit PHP or other dynamic pages from executing inside Flood directory (if static assets are served directly via web server).
-* Deny write access and ownership to Flood's own files after `npm build`. Flood only needs to have r/w access to its database (`dbPath`) and download destinations. 
+* Deny Flood write access and ownership to Flood's own files. Flood only needs to have r/w access to its database (`dbPath`) and download destinations. 
 * Use `HTTP Basic Auth` or other battle-hardened authentication methods instead of Flood's in-house one. You can use `disableUsersAndAuth` to avoid duplicate authentication.
 * Avoid exposing Flood to Internet unless you are sure that you got security right.
 
