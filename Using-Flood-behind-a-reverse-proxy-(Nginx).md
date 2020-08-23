@@ -16,11 +16,11 @@ location /flood {
 To serve static assets directly from nginx:
 ```nginx
 location ~ /flood/\.(png|json|xml|ico|html|svg) {
-  alias /path/to/flood/server/assets;
+  alias /path/to/flood/dist/assets;
 }
 
 location /flood/static {
-  alias /path/to/flood/server/assets/static;
+  alias /path/to/flood/dist/assets/static;
 }
 ```
 
@@ -43,11 +43,11 @@ location / {
 To serve static assets directly from nginx:
 ```nginx
 location ~ /\.(png|json|xml|ico|html|svg) {
-  alias /path/to/flood/server/assets;
+  alias /path/to/flood/dist/assets;
 }
 
 location /static {
-  alias /path/to/flood/server/assets/static;
+  alias /path/to/flood/dist/assets/static;
 }
 ```
 
