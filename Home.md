@@ -3,7 +3,7 @@ Welcome to the Flood wiki!
 Pages:
 + [[Config examples|Config-examples]]
 + [[F.A.Q.]]
-+ [[Install Flood with a service account|Install-flood-with-a-service-account]]
++ [[Install Flood as a service (systemd)|Install-Flood-as-a-service-(systemd)]]
 + [[Troubleshooting]]
 + [[Using Flood behind a reverse proxy (Nginx)|Using-Flood-behind-a-reverse-proxy (Nginx)]]
 + [[Docker]]
