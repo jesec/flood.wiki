@@ -1,1 +1,1 @@
-See [config.template.js](https://github.com/jfurrow/flood/blob/master/config.template.js)
+See [config.template.js](https://github.com/jesec/flood/blob/master/config.template.js)
