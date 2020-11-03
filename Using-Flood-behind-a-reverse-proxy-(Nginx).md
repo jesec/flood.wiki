@@ -39,7 +39,7 @@ Often people want to expose multiple web applications with a single nginx config
 
 For example, when `--baseuri=/flood`:
 <pre>
-your-domain.com<b>/flood</b>
+your-domain.com<b>/flood/</b>
 </pre>
 
 Your nginx config should contain these rules:
