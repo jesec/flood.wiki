@@ -43,7 +43,7 @@ your-domain.com<b>/flood/</b>
                      <b>↑</b>
 </pre>
 
-Note that Flood frontend uses relative path and there has to be a slash at the end when you access the nested route.
+Flood frontend uses relative path so there has to be a slash at the end when you access the nested route.
 
 You may configure your web server to redirect users from `/flood` to `/flood/`. It is not covered by this tutorial.
 
