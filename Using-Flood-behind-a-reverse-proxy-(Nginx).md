@@ -1,30 +1,5 @@
 In order to use Flood behind a reverse proxy, you must be sure to forward all requests except static assets to Flood's node server.
 
-## Served from a nested route
-
-Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `baseURI` option and nginx's `proxy_pass`.
-
-In the following configuration example, let's assume Flood is running at `127.0.0.1:3000`, and that you would like to serve Flood from nested route `/flood` (e.g. `https://some-domain.com/flood`).
-
-Your nginx config should contain these rules:
-```nginx
-location /flood {
-  proxy_pass http://127.0.0.1:3000/flood;
-}
-```
-
-To serve static assets directly from nginx:
-```nginx
-location /flood/static {
-  alias /path/to/flood/dist/assets/static;
-}
-```
-
-Your Flood config should contain the following value:
-```javascript
-baseURI: '/flood/'
-```
-
 ## Served from the root
 
 Now, let's assume Flood is running at `127.0.0.1:3000`, and that you would like to serve Flood from the root (e.g. `https://some-domain.com`).
@@ -65,6 +40,31 @@ location /register {
 And your Flood config should contain the following values:
 ```javascript
 baseURI: '/'
+```
+
+## Served from a nested route
+
+Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `baseURI` option and nginx's `proxy_pass`.
+
+In the following configuration example, let's assume Flood is running at `127.0.0.1:3000`, and that you would like to serve Flood from nested route `/flood` (e.g. `https://some-domain.com/flood`).
+
+Your nginx config should contain these rules:
+```nginx
+location /flood {
+  proxy_pass http://127.0.0.1:3000/flood;
+}
+```
+
+To serve static assets directly from nginx:
+```nginx
+location /flood/static {
+  alias /path/to/flood/dist/assets/static;
+}
+```
+
+Your Flood config should contain the following value:
+```javascript
+baseURI: '/flood/'
 ```
 
 ## Disable buffering
