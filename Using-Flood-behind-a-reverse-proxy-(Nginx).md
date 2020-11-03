@@ -50,7 +50,7 @@ location /flood/api {
   proxy_pass http://127.0.0.1:3000;
 }
 
-location /flood {
+location /flood/ {
   alias /usr/lib/node_modules/flood/dist/assets/;
   try_files $uri /flood/index.html;
 }
