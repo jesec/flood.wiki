@@ -108,21 +108,6 @@ proxy_buffering off;
 proxy_cache off;
 ```
 
-## HTTP Basic Auth
-
-https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication
-
-```
-satisfy any;
-allow 192.168.1.0/24; # Allows unauthenticated access from local network
-deny all;
-
-auth_basic "Private Server";
-auth_basic_user_file /etc/nginx/.passwords.list;
-```
-
-To avoid double authentication, use ```disableUsersAndAuth``` option of Flood.
-
 ## Compression
 
 Static assets of Flood are large. Compression can save bandwidth and make the page loading faster.
@@ -138,3 +123,18 @@ gzip_types text/plain text/css text/xml application/json application/javascript 
 ```
 
 You may also use other compression methods such as `brotli`.
+
+## HTTP Basic Auth
+
+You may opt to use HTTP basic auth. To avoid double authentication, use `auth=none` option of Flood and pre-configure client connection settings.
+
+https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication
+
+```
+satisfy any;
+allow 192.168.1.0/24; # Allows unauthenticated access from local network
+deny all;
+
+auth_basic "Private Server";
+auth_basic_user_file /etc/nginx/.passwords.list;
+```
