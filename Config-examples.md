@@ -1,1 +1,0 @@
-See [config.template.js](https://github.com/jesec/flood/blob/master/config.template.js)
