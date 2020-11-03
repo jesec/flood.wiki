@@ -22,34 +22,14 @@ For example:
 Your nginx config should contain these rules:
 ```nginx
 server_name subdomain.your-domain.com;
-root /usr/lib/node_modules/flood/dist;
+root /usr/lib/node_modules/flood/dist/assets;
 
 location /api {
-  proxy_pass http://127.0.0.1:3000/api;
+  proxy_pass http://127.0.0.1:3000;
 }
-
-location /overview {
-  default_type "text/html";
-  alias /usr/lib/node_modules/flood/dist/assets/index.html;
-}
-
-location /login {
-  default_type "text/html";
-  alias /usr/lib/node_modules/flood/dist/assets/index.html;
-}
-
-location /register {
-  default_type "text/html";
-  alias /usr/lib/node_modules/flood/dist/assets/index.html;
-}
-```
-
-Alternatively, let Flood handle all requests (simpler but slower):
-```nginx
-server_name subdomain.your-domain.com;
 
 location / {
-  proxy_pass http://127.0.0.1:3000;
+  try_files $uri /index.html;
 }
 ```
 
@@ -66,36 +46,13 @@ Your nginx config should contain these rules:
 ```nginx
 server_name your-domain.com;
 
-location /flood {
-  root /usr/lib/node_modules/flood/dist/assets;
-}
-
 location /flood/api {
-  proxy_pass http://127.0.0.1:3000/flood/api;
+  proxy_pass http://127.0.0.1:3000;
 }
-
-location /flood/overview {
-  default_type "text/html";
-  alias /usr/lib/node_modules/flood/dist/assets/index.html;
-}
-
-location /flood/login {
-  default_type "text/html";
-  alias /usr/lib/node_modules/flood/dist/assets/index.html;
-}
-
-location /flood/register {
-  default_type "text/html";
-  alias /usr/lib/node_modules/flood/dist/assets/index.html;
-}
-```
-
-Alternatively, let Flood handle all requests (simpler but slower):
-```nginx
-server_name your-domain.com;
 
 location /flood {
-  proxy_pass http://127.0.0.1:3000/flood;
+  alias /usr/lib/node_modules/flood/dist/assets/;
+  try_files $uri /index.html;
 }
 ```
 
