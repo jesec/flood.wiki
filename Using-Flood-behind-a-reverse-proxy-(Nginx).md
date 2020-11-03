@@ -1,85 +1,112 @@
-In order to use Flood behind a reverse proxy, you must be sure to forward all requests except static assets to Flood's node server.
+In order to use Flood behind a reverse proxy:
+* Forward `/api` requests to Flood's NodeJS backend server.
+* Serve static assets.
+* Redirects client routes (`/overview`, `/register` and `/login`) to `index.html`.
 
-## Served from the root
+Alternatively you may let Flood's server handle all requests. However, if you want better performance, serve static assets from the web server.
 
-Now, let's assume Flood is running at `127.0.0.1:3000`, and that you would like to serve Flood from the root (e.g. `https://some-domain.com`).
+This tutorial assumes that Flood is running at `127.0.0.1:3000`. This is configurable by `--host` and `--port` arguments.
+
+This tutorial assumes that Flood is installed in `/usr/lib/node_modules/flood` and as such assets are located in:
+<pre>
+/usr/lib/node_modules/flood<b>/dist/assets</b>
+</pre>
+
+## Serve from the root
+
+For example:
+<pre>
+<b>subdomain</b>.your-domain.com
+</pre>
 
 Your nginx config should contain these rules:
 ```nginx
+server_name subdomain.your-domain.com;
+root /usr/lib/node_modules/flood/dist;
+
+location /api {
+  proxy_pass http://127.0.0.1:3000/api;
+}
+
+location /overview {
+  default_type "text/html";
+  alias /usr/lib/node_modules/flood/dist/assets/index.html;
+}
+
+location /login {
+  default_type "text/html";
+  alias /usr/lib/node_modules/flood/dist/assets/index.html;
+}
+
+location /register {
+  default_type "text/html";
+  alias /usr/lib/node_modules/flood/dist/assets/index.html;
+}
+```
+
+Alternatively, let Flood handle all requests (simpler but slower):
+```nginx
+server_name subdomain.your-domain.com;
+
 location / {
   proxy_pass http://127.0.0.1:3000;
 }
 ```
 
-To serve static assets directly from nginx:
-```nginx
-location ~ \.(png|json|xml|ico|svg) {
-  root /home/download/flood/dist/assets;
-}
-
-location /static {
-  root /home/download/flood/dist/assets;
-}
-
-location /overview {
-  default_type "text/html";
-  alias /home/download/flood/dist/assets/index.html;
-}
-
-location /login {
-  default_type "text/html";
-  alias /home/download/flood/dist/assets/index.html;
-}
-
-location /register {
-  default_type "text/html";
-  alias /home/download/flood/dist/assets/index.html;
-}
-```
-
-And your Flood config should contain the following values:
-```javascript
-baseURI: '/'
-```
-
 ## Served from a nested route
 
-Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `baseURI` option and nginx's `proxy_pass`.
+Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `--baseuri` option.
 
-In the following configuration example, let's assume Flood is running at `127.0.0.1:3000`, and that you would like to serve Flood from nested route `/flood` (e.g. `https://some-domain.com/flood`).
+For example, when `--baseuri=/flood`:
+<pre>
+your-domain.com<b>/flood</b>
+</pre>
 
 Your nginx config should contain these rules:
 ```nginx
+server_name your-domain.com;
+
+location /flood {
+  root /usr/lib/node_modules/flood/dist/assets;
+}
+
+location /flood/api {
+  proxy_pass http://127.0.0.1:3000/flood/api;
+}
+
+location /flood/overview {
+  default_type "text/html";
+  alias /usr/lib/node_modules/flood/dist/assets/index.html;
+}
+
+location /flood/login {
+  default_type "text/html";
+  alias /usr/lib/node_modules/flood/dist/assets/index.html;
+}
+
+location /flood/register {
+  default_type "text/html";
+  alias /usr/lib/node_modules/flood/dist/assets/index.html;
+}
+```
+
+Alternatively, let Flood handle all requests (simpler but slower):
+```nginx
+server_name your-domain.com;
+
 location /flood {
   proxy_pass http://127.0.0.1:3000/flood;
 }
 ```
 
-To serve static assets directly from nginx:
-```nginx
-location /flood/static {
-  alias /path/to/flood/dist/assets/static;
-}
-```
+## Disable caching for API endpoints
 
-Your Flood config should contain the following value:
-```javascript
-baseURI: '/flood/'
-```
-
-## Disable buffering
-
-In both cases, in order to pass on the events from the event-stream, the request should not be buffered. You can disable buffering in nginx by adding these lines in your `location` block:
+API requests should not be cached. You can disable caching in nginx by adding these lines in your `location /api` block:
 
 ```nginx
-proxy_set_header Connection '';
-proxy_http_version 1.1;
-chunked_transfer_encoding off;
 proxy_buffering off;
 proxy_cache off;
 ```
-
-Note that these are only strictly required for the event stream, so if it poses problems you can set it only for the `/api/` location.
 
 ## HTTP Basic Auth
 
@@ -96,6 +123,18 @@ auth_basic_user_file /etc/nginx/.passwords.list;
 
 To avoid double authentication, use ```disableUsersAndAuth``` option of Flood.
 
-# ArchLinux - Install rTorrent, Flood and SFTP
+## Compression
 
-https://rawsec.ml/en/archlinux-install-rtorrent-flood-sftp/
+Static assets of Flood are large. Compression can save bandwidth and make the page loading faster.
+
+Note that to enable compression, you must serve static assets from web server.
+
+```nginx
+gzip on;
+gzip_vary on;
+gzip_proxied any;
+gzip_comp_level 6;
+gzip_types text/plain text/css text/xml application/json application/javascript image/x-icon;
+```
+
+You may also use other compression methods such as `brotli`.
