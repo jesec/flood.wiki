@@ -52,7 +52,7 @@ location /flood/api {
 
 location /flood {
   alias /usr/lib/node_modules/flood/dist/assets/;
-  try_files $uri /index.html;
+  try_files $uri /flood/index.html;
 }
 ```
 
