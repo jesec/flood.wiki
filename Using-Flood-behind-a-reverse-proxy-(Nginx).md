@@ -33,7 +33,7 @@ location / {
 }
 ```
 
-## Served from a nested route
+## Serve from a nested route
 
 Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `--baseuri` option.
 
