@@ -37,10 +37,15 @@ location / {
 
 Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `--baseuri` option.
 
-For example, when `--baseuri=/flood`:
+For example, when `--baseuri=/flood`, you may access Flood at:
 <pre>
 your-domain.com<b>/flood/</b>
+                     <b>↑</b>
 </pre>
+
+Note that Flood frontend uses relative path and there has to be a slash at the end when you access the nested route.
+
+You may configure your web server to redirect users from `/flood` to `/flood/`. It is not covered by this tutorial.
 
 Your nginx config should contain these rules:
 ```nginx
