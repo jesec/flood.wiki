@@ -6,9 +6,3 @@ You can't recover a forgotten password but if you have access to server you can:
 
 Ref.: [#529](https://github.com/jfurrow/flood/issues/529)
 
-## Can user authentication be disabled?
-
-Not yet.
-
-Ref.: [#240](https://github.com/jfurrow/flood/issues/240)
-
