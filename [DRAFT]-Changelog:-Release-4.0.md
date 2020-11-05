@@ -13,6 +13,8 @@ Release 4.0: (Unreleased)
 * Reasonable test coverages for API endpoints
 
 * Experimental multi-client support
+  * qBittorrent
+  * Transmission
 
 * Torrent creation support
 
@@ -23,6 +25,12 @@ Release 4.0: (Unreleased)
 * Seeding status in status filter
 
 * Set tracker URLs of torrents
+
+* Improved handling of rendering, updating and scrolling of torrent list
+  * Preliminary tests show that Flood can now handle 500,000 torrents at least in the frontend.
+  * Note: real-world performance depends on other factors such as method call and deserialization operations in the backend and data transfer between backend and frontend.
+
+* Better performance, less memory and CPU consumption in both frontend and backend
 
 * Bug fixes
 
