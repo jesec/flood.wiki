@@ -32,6 +32,12 @@ Release 4.0: (Unreleased)
 
 * Better performance, less memory and CPU consumption in both frontend and backend
 
+* New translations
+  * Chinese (Traditional), thanks to @vongola12324
+  * Czech, thanks to Jan Březina
+  * French, thanks to @Zopieux and @Mystere98
+  * German, thanks to @chint95
+
 * Bug fixes
 
 * Security enhancements
