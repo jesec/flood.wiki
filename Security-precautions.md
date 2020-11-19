@@ -1,8 +1,8 @@
 #### Flood usually has wide-ranging privileges to files.
 * NEVER run Flood with `root` or users with `NOPASSWD sudo` privilege. 
-* Prohibit PHP or other dynamic pages from executing inside Flood directory (if static assets are served directly via web server).
-* Deny Flood write access and ownership to Flood's own files. Flood only needs to have r/w access to its database (`dbPath`) and download destinations.
+* Deny Flood write access and ownership to Flood's own files. Flood only needs to have r/w access to its runtime directory (`--rundir`) and download destinations.
 * Use `--allowedpath` to specify paths allowed for file operations.
+* Prohibit PHP or other dynamic pages from executing inside Flood directory (if static assets are served directly via web server).
 * Use SSL to defeat on-path attackers. Your password is in cleartext during authentication. If you don't use SSL, makes sure that the connection path is not vulnerable to eavesdropping. Plus, don't (re)use your favorite password(s).
 * While maintainers of Flood will try their best to make sure the built-in authentication system of Flood is secure, in high-stake environments, it is recommended to use `HTTP Basic Auth` or other battle-hardened authentication methods instead of Flood's in-house one. You can use `disableUsersAndAuth` to avoid duplicate authentication.
 * Avoid exposing Flood to Internet unless you are sure that you got security right.
