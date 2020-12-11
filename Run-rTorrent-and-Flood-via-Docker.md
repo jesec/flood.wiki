@@ -35,3 +35,5 @@ jesec/rtorrent-flood \
 --port 80 \
 --allowedpath /data
 ```
+
+Finally, access Flood and register a user with /config/.local/share/rtorrent/rtorrent.sock rTorrent socket path.
