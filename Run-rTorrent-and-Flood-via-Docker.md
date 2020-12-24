@@ -15,7 +15,7 @@ Discussions: [github.com/jesec/flood/discussions/120](https://github.com/jesec/f
 - rTorrent BitTorrent port is `6881`
 - run rTorrent as a daemon
 
-### Run Flood and rTorrent:
+### Configuration:
 
 Note that Flood does not pass through arguments to rTorrent at the moment.
 
@@ -30,6 +30,8 @@ network.port_range.set=6881-6881
 ```
 
 In my case, I place the custom config file to `/home/jc/dlconfig/.rtorrent.rc`.
+
+### Run Flood and rTorrent:
 
 ```
 docker run -it --rm \
