@@ -46,4 +46,35 @@ jesec/rtorrent-flood \
 --allowedpath /data
 ```
 
+Alternatively, use Docker Compose:
+
+```yaml
+services:
+  flood:
+    image: jesec/flood
+    user: 1000:1001
+    restart: unless-stopped
+    command: --port 3001 --allowedpath /data
+    environment:
+      HOME: /config
+    volumes:
+      - /home/jc/dlconfig:/config
+      - /mnt/data0:/data
+    ports:
+      - 3001:3001
+
+  rtorrent:
+    image: jesec/rtorrent
+    user: 1000:1001
+    restart: unless-stopped
+    command: -o network.port_range.set=6881-6881,system.daemon.set=true
+    environment:
+      HOME: /config
+    volumes:
+      - /home/jc/dlconfig:/config
+      - /mnt/data0:/data
+    ports:
+      - 6881:6881
+```
+
 Finally, access Flood and register a user with `/config/.local/share/rtorrent/rtorrent.sock` rTorrent socket path.
