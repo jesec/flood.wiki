@@ -29,7 +29,7 @@ Alternatively, it is also possible to migrate in a lossless manner:
     1. `mkdir -p ~/.local/share/flood`
     1. `mv server/db ~/.local/share/flood/db`
 1. Check the current `config.js`. If you changed a configuration and you wish to retain the change. Read [schema/Config.ts](https://github.com/jesec/flood/blob/master/shared/schema/Config.ts) to know which command argument you should use to reapply the configuration. Note that Flood now generates a very strong secret at the initial launch by default, so you don't have to specify a secret manually. 
-1. Flood is now available in [npm](https://npmjs.com/flood), so it is no longer need to compile Flood from sources. As a result, you may remove source directory (git repository) of Flood. 
+1. Flood is now available in [npm](https://npmjs.com/flood), so it is no longer needed to compile Flood from sources. As a result, you may remove source directory (git repository) of Flood. 
 1. Run `sudo npm install --global flood` (`@jesec/flood` if you want cutting-edge build) to install Flood to system.
     1. If you wish to continue compiling Flood from sources, see [Building Flood](https://github.com/jesec/flood#building-flood).
 1. Flood is now installed. Run `flood` to launch it. `flood --help` gives hints about command line arguments.
