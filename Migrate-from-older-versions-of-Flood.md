@@ -1,3 +1,7 @@
+[Flood-UI/flood](https://github.com/Flood-UI/flood) is kept as it is at this moment, in order to avoid sudden breakage of legacy tutorials/users. 
+
+Development lives at this repository for the time being. There are major architectural changes, improvements and additions of features. As a result, some issues, feature requests and pull requests are no longer valid. Please refile them in this repository if they are still valid. 
+
 ### v1 -> v4
 
 Flood 4.x uses a command line interface (CLI) for configuration. `config.js` is deprecated. This allows Flood to be installed system-wide. Read `README` carefully. 
