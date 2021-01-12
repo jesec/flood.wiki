@@ -35,7 +35,7 @@ To keep Flood running in the background you can use Systemd ([check wiki](https:
 
 It's important to keep Flood secure, so we will use it's internal security features to harden it up.
 
-We will restrict write access to Floods runtime directory and the download directory of our torrent client (rtorrent in this case).
+We will only allow write access to Floods runtime directory and the download directory of our torrent client (rtorrent in this case).
 We also set the baseuri to "/flood" to serve Flood behind Nginx like this: `yourdomain.tld/flood/`
 
 `flood --allowedpath ~/.local/share/flood --allowedpath ~/rtorrent/download --baseuri=/flood`
