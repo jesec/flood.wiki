@@ -59,6 +59,10 @@ location /flood/ {
   alias /usr/lib/node_modules/flood/dist/assets/;
   try_files $uri /flood/index.html;
 }
+
+location /flood {
+    return 301 $scheme://$host/flood/;
+}
 ```
 
 ## Disable caching for API endpoints
