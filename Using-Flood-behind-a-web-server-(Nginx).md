@@ -1,13 +1,15 @@
 In order to use Flood behind a reverse proxy:
-* Forward `/api` requests to Flood's NodeJS backend server.
-* Serve static assets.
-* Redirects client routes (`/overview`, `/register` and `/login`) to `index.html`.
+
+- Forward `/api` requests to Flood's NodeJS backend server.
+- Serve static assets.
+- Redirects client routes (`/overview`, `/register` and `/login`) to `index.html`.
 
 Alternatively you may let Flood's server handle all requests. However, if you want better performance, serve static assets from the web server.
 
 This tutorial assumes that Flood is running at `127.0.0.1:3000`. This is configurable by `--host` and `--port` arguments.
 
 This tutorial assumes that Flood is installed in `/usr/lib/node_modules/flood` and as such assets are located in:
+
 <pre>
 /usr/lib/node_modules/flood<b>/dist/assets</b>
 </pre>
@@ -15,11 +17,13 @@ This tutorial assumes that Flood is installed in `/usr/lib/node_modules/flood` a
 ## Serve from the root
 
 For example:
+
 <pre>
 <b>subdomain</b>.your-domain.com
 </pre>
 
 Your nginx config should contain these rules:
+
 ```nginx
 server_name subdomain.your-domain.com;
 root /usr/lib/node_modules/flood/dist/assets;
@@ -38,6 +42,7 @@ location / {
 Often people want to expose multiple web applications with a single nginx config. This is possible using Flood's `--baseuri` option.
 
 For example, when `--baseuri=/flood`, you may access Flood at:
+
 <pre>
 your-domain.com<b>/flood/</b>
                      <b>↑</b>
@@ -48,6 +53,7 @@ Flood frontend uses relative path so there has to be a slash at the end when you
 You may configure your web server to redirect users from `/flood` to `/flood/`. It is not covered by this tutorial.
 
 Your nginx config should contain these rules:
+
 ```nginx
 server_name your-domain.com;
 
