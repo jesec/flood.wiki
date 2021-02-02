@@ -13,13 +13,17 @@
 * NEVER run rTorrent with `root` or users with `NOPASSWD sudo` privilege. 
 * NEVER expose rTorrent's SCGI interface to Internet (or even local network). 
 * Avoid using SCGI host:port mode of rTorrent. It may allow local privilege escalation (to rTorrent's account) as ports can be still accessed by any local program even if you use `127.0.0.1` as listening host.
-* Use SCGI socket mode of rTorrent. Only allows Flood to access the socket. ```execute.nothrow = chmod,770,(cat,/path/to/rtorrent.sock)```
+* Use SCGI socket mode of rTorrent. Only allows Flood to access the socket.
+  * Flood and rTorrent need to share a user or a group. (or use ACL/SELinux, not covered here)
+  * If same user, permission can be `700`. If same group, permission can be `770`.
+  * [jesec/rtorrent](https://github.com/jesec/rtorrent/commit/b391b3f729979b10495b80f25e526c5eda62c958) has a secure default (0700). For old rTorrent versions, append command like ```execute.nothrow = chmod,770,(cat,/path/to/rtorrent.sock)```.
 
 #### Containers
 * Container technologies can reduce attack surface and restrict scope of access. However, you should still pay attention to security. Intruders do NOT need to break out of container (or even get root access) to initiate cryptomining, spam email sending or using the compromised instance as proxy to attack your internal network.
 * Be aware! When you ask Docker to expose a port (e.g. `-p 3000:3000`), by default, Docker exposes such a port to 0.0.0.0 (aka Anywhere). Additionally, by default, Docker "helpfully" creates firewall/iptables rules for you, which may override your existing firewall configurations.
   * Read [Docker and iptables](https://docs.docker.com/network/iptables), [Container networking](https://docs.docker.com/config/containers/container-networking) carefully.
   * Use explicit address binding like `-p 192.168.1.2:3000:3000` if you intend to expose to local network only.
+* Try the new distribution-less (distroless) Docker images. Without shell, package manager, coreutils (`cp`, `mv`, etc.) or even libc, an average intruder would find it extremely difficult to perform any malicious action.
 
 #### IPv6 and Internet-accessible
 * NAT (Network Address Translation) commonly seen in IPv4 networks is NOT a security feature. Yet, admittedly, for those of us who are accustomed to concepts like "one home, one router, one shared public IP address" and "port forwarding", NAT played a crucial rule in safeguarding the security of our local networks.
