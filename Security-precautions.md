@@ -16,7 +16,20 @@
 * Use SCGI socket mode of rTorrent. Only allows Flood to access the socket. ```execute.nothrow = chmod,770,(cat,/path/to/rtorrent.sock)```
 
 #### Containers
-* Container technologies can reduce attack surface and restrict scope of access. However, you should still pay attention to security. Intruders do NOT need to break out of container (or even get root access) to initiate cryptomining, spam email sending or using the compromised instance as proxy to attack your internal network. 
+* Container technologies can reduce attack surface and restrict scope of access. However, you should still pay attention to security. Intruders do NOT need to break out of container (or even get root access) to initiate cryptomining, spam email sending or using the compromised instance as proxy to attack your internal network.
+* Be aware! When you ask Docker to expose a port (e.g. `-p 3000:3000`), by default, Docker exposes such a port to 0.0.0.0 (aka Anywhere). Additionally, by default, Docker "helpfully" creates firewall/iptables rules for you, which may override your existing firewall configurations.
+  * Read [Docker and iptables](https://docs.docker.com/network/iptables), [Container networking](https://docs.docker.com/config/containers/container-networking) carefully.
+  * Use explicit address binding like `-p 192.168.1.2:3000:3000` if you intend to expose to local network only.
+
+#### IPv6 and Internet-accessible
+* NAT (Network Address Translation) commonly seen in IPv4 networks is NOT a security feature. Yet, admittedly, for those of us who are accustomed to concepts like "one home, one router, one shared public IP address" and "port forwarding", NAT played a crucial rule in safeguarding the security of our local networks.
+* IPv6 changed that, however. Every machine with an IPv6 address is presumed to be Internet-accessible. As a result, if your home network is IPv6-enabled:
+  * DO NOT assume that exposing to 0.0.0.0 or ::/0 is local network only.
+     * Services can be unexpectedly exposed to Internet.
+     * Port forwarding is NOT needed for IPv6.
+  * Be extremely vigilant about address bindings and firewall configurations.
+     * Explicitly bind a home-only service to local network address (e.g. 192.168.1.2).
+     * Explicitly block outside IPs from accessing services.
 
 #### IF an attacker controls your Flood instance, they may:
 * Create a cronjob in /etc/cron.d that spawns a shell.
