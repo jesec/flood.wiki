@@ -23,7 +23,7 @@
 * Be aware! When you ask Docker to expose a port (e.g. `-p 3000:3000`), by default, Docker exposes such a port to 0.0.0.0 (aka Anywhere). Additionally, by default, Docker "helpfully" creates firewall/iptables rules for you, which may override your existing firewall configurations.
   * Read [Docker and iptables](https://docs.docker.com/network/iptables), [Container networking](https://docs.docker.com/config/containers/container-networking) carefully.
   * Use explicit address binding like `-p 192.168.1.2:3000:3000` if you intend to expose to local network only.
-* Try the new distribution-less (distroless) Docker images. Without shell, package manager, coreutils (`cp`, `mv`, etc.) or even libc, an average intruder would find it extremely difficult to perform any malicious action.
+* Try the new distribution-less (distroless) Docker images. Without shell, package manager, coreutils (`cp`, `mv`, etc.) or even libc, an average intruder would find it extremely difficult to perform any malicious action even if they breached other security measures.
 
 #### IPv6 and Internet-accessible
 * NAT (Network Address Translation) commonly seen in IPv4 networks is NOT a security feature. Yet, admittedly, for those of us who are accustomed to concepts like "one home, one router, one shared public IP address" and "port forwarding", NAT played a crucial rule in safeguarding the security of our local networks.
