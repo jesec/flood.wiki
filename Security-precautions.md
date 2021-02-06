@@ -6,7 +6,7 @@
 * Use `--allowedpath` to specify paths allowed for file operations.
 * Prohibit PHP or other dynamic pages from executing inside Flood directory (if static assets are served directly via web server).
 * Use SSL to defeat on-path attackers. Your password is in cleartext during authentication. If you don't use SSL, makes sure that the connection path is not vulnerable to eavesdropping. Plus, don't (re)use your favorite password(s).
-* While maintainers of Flood will try their best to make sure the built-in authentication system of Flood is secure, in high-stake environments, it is recommended to use `HTTP Basic Auth` or other battle-hardened authentication methods instead of Flood's in-house one. You can use `disableUsersAndAuth` to avoid duplicate authentication.
+* Flood's in-house authentication system is thoroughly [tested](https://github.com/jesec/flood/blob/master/server/routes/api/auth.test.ts), and maintainers pledge to address any security issues as soon as possible, should any arise. However, in high-stake environments, if you prefer to use a more battle-hardened solution such as `HTTP Basic Auth`, you can use `disableUsersAndAuth` to avoid duplicate authentication.
 * Avoid exposing Flood to Internet unless you are sure that you got security right.
 
 #### rTorrent's script and command interface ALLOWS arbitrary code execution. IT IS NOT PROTECTED.
