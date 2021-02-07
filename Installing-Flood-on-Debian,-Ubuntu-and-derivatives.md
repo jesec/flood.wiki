@@ -1,5 +1,50 @@
 ## Installing Flood on Debian, Ubuntu and derivatives
 
+### apt
+
+Add [deb.jesec.io](https://deb.jesec.io) registry
+
+```sh
+echo "deb [trusted=yes] https://deb.jesec.io/ devel main" | sudo tee /etc/apt/sources.list.d/jesec.list
+```
+
+***
+
+Install `flood`
+
+```sh
+sudo apt update
+sudo apt install -y flood
+
+# install rTorrent (optional)
+sudo apt install -y rtorrent
+```
+
+***
+
+Flood has been installed. Run `flood` to start. See README for more details.
+
+***
+
+Add Flood as a service (optional)
+
+```sh
+# create a service user if you don't already have one
+# sudo useradd -m -s /sbin/nologin download
+
+# e.g. sudo systemctl enable flood@download.service
+sudo systemctl enable flood@<replace with service user>.service
+
+# enable rTorrent service (if installed and used)
+sudo systemctl enable rtorrent@<replace with service user>.service
+
+# start services
+sudo systemctl start flood@<replace with service user>.service
+sudo systemctl start rtorrent@<replace with service user>.service
+```
+
+### npm
+
 Install latest Node.js runtime. Flood tracks Current and provides support to Active LTS as well.
 
 `curl -sL https://deb.nodesource.com/setup_current.x | sudo -E bash -`
