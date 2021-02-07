@@ -4,7 +4,7 @@ In order to use Flood behind a reverse proxy:
 - Serve static assets.
 - Redirects client routes (`/overview`, `/register` and `/login`) to `index.html`.
 
-Alternatively you may let Flood's server handle all requests. However, if you want better performance, serve static assets from the web server.
+Alternatively you may forward all requests to Flood. However, to get better performance, serve static assets from the web server.
 
 This tutorial assumes that Flood is running at `127.0.0.1:3000`. This is configurable by `--host` and `--port` arguments.
 
@@ -13,6 +13,14 @@ This tutorial assumes that Flood is installed in `/usr/lib/node_modules/flood` a
 <pre>
 /usr/lib/node_modules/flood<b>/dist/assets</b>
 </pre>
+
+This is usually the case if you installed Flood globally with `npm`. Other possible locations include:
+
+- `/usr/share/flood/assets`
+- `/usr/lib/node_modules/@jesec/flood/dist/assets` (rolling release)
+- `<source directory>/dist/assets` (compile from source)
+
+Note that assets are bundled if you use standalone executable. You have to either switch to other installation methods or simply forward all requests to Flood.
 
 ## Serve from the root
 
