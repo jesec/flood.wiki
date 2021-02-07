@@ -30,7 +30,7 @@ Add Flood as a service (optional)
 
 ```sh
 # create a service user if you don't already have one
-# sudo useradd -m -s /sbin/nologin download
+# sudo useradd -m -s /bin/false download
 
 # e.g. sudo systemctl enable flood@download.service
 sudo systemctl enable flood@<replace with service user>.service
