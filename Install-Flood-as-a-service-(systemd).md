@@ -13,7 +13,7 @@ sudo useradd --create-home --shell /bin/false download
 
 > See [distribution/shared/flood@.service](https://github.com/jesec/flood/blob/master/distribution/shared/flood%40.service)
 
-> You can append parameters to `ExecStart`.
+> You can append parameters to `flood`.
 
 ```
 [Unit]
