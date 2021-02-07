@@ -1,52 +1,33 @@
-+ [Install **nodejs** and **npm**:](https://nodejs.org/en/download/package-manager)
++ Install Flood
 
-> ArchLinux:
-> ```
-> sudo pacman -Syy
-> sudo pacman -S nodejs npm
-> ```
->
-> Debian and Ubuntu based distributions:
-> ```
-> curl -sL https://deb.nodesource.com/setup_current.x | sudo -E bash -
-> sudo apt-get install -y nodejs
-> ```
-
-+ Create a user for Flood:
++ Create a service user for Flood
 
 > This is for security. Check [Security](https://github.com/jesec/flood/wiki/Security-precautions) section for more details.
 > You may skip this section if you already have an unprivileged user.
 
 ```
-sudo useradd --create-home --shell /bin/false flood
+sudo useradd --create-home --shell /bin/false download
 ```
 
-+ Install Flood:
++ Create the file `/etc/systemd/system/flood@.service`
 
-```
-sudo npm i -g flood
-```
+> See [distribution/shared/flood@.service](https://github.com/jesec/flood/blob/master/distribution/shared/flood%40.service)
 
-+ Check Flood's parameters:
-
-```
-flood --help
-```
-
-+ Create the file `/etc/systemd/system/flood.service`:
-> This guide assumes `User=flood`.
-
-> You can append parameters to `ExecStart=/usr/bin/flood`.
+> You can append parameters to `ExecStart`.
 
 ```
 [Unit]
-Description=Flood Web UI
+Description=Flood service for %I
 After=network.target
 
 [Service]
-WorkingDirectory=~
-ExecStart=/usr/bin/flood
-User=flood
+User=%I
+Group=%I
+Type=simple
+KillMode=process
+ExecStart=/usr/bin/env flood
+Restart=on-failure
+RestartSec=3
 
 [Install]
 WantedBy=multi-user.target
@@ -55,11 +36,13 @@ WantedBy=multi-user.target
 + Enable Flood service (run at boot)
 
 ```
-sudo systemctl enable flood.service
+# e.g. sudo systemctl enable flood@download.service
+sudo systemctl enable flood@<replace with service user>.service
 ```
 
-+ Start Flood:
++ Start Flood
 
 ```
-sudo systemctl start flood.service
+# e.g. sudo systemctl start flood@download.service
+sudo systemctl start flood@<replace with service user>.service
 ```
