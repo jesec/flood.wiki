@@ -1,4 +1,4 @@
-## Installing Flood on Debian, Ubuntu and derivatives
+## Install Flood on Debian, Ubuntu and derivatives
 
 ### apt
 
