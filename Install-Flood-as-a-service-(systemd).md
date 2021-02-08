@@ -5,7 +5,7 @@
 > This is for security. Check [Security](https://github.com/jesec/flood/wiki/Security-precautions) section for more details.
 > You may skip this section if you already have an unprivileged user.
 
-```
+```sh
 sudo useradd --create-home --shell /bin/false download
 ```
 
@@ -35,14 +35,14 @@ WantedBy=multi-user.target
 
 + Enable Flood service (run at boot)
 
-```
+```sh
 # e.g. sudo systemctl enable flood@download.service
 sudo systemctl enable flood@<replace with service user>.service
 ```
 
 + Start Flood
 
-```
+```sh
 # e.g. sudo systemctl start flood@download.service
 sudo systemctl start flood@<replace with service user>.service
 ```
