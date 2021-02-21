@@ -35,6 +35,8 @@ In my case, I place the custom config file to `/home/jc/dlconfig/.rtorrent.rc`.
 
 ```
 docker run -it --rm \
+--name rtorrent-flood \
+--hostname rtorrent-flood \
 -e HOME=/config \
 -v /home/jc/dlconfig:/config \
 -v /mnt/data0:/data \
@@ -51,6 +53,7 @@ Alternatively, use Docker Compose:
 ```yaml
 services:
   flood:
+    hostname: flood
     image: jesec/flood
     user: 1000:1001
     restart: unless-stopped
@@ -64,6 +67,7 @@ services:
       - 3001:3001
 
   rtorrent:
+    hostname: rtorrent
     image: jesec/rtorrent
     user: 1000:1001
     restart: unless-stopped
