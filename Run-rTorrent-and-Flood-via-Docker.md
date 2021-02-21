@@ -12,7 +12,9 @@ Discussions: [github.com/jesec/flood/discussions/120](https://github.com/jesec/f
   - GID: 1001
   - get UID/GID with `id {username}`, for example `id jc`
 - access Flood via port `3001`
+  - accessible by localhost (127.0.0.1) only
 - rTorrent BitTorrent port is `6881`
+  - accessible by Internet (0.0.0.0)
 - run rTorrent as a daemon
 
 ### Configuration:
