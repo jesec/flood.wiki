@@ -41,7 +41,7 @@ docker run -it --rm \
 -v /home/jc/dlconfig:/config \
 -v /mnt/data0:/data \
 -u 1000:1001 \
--p 3001:3001 \
+-p 127.0.0.1:3001:3001 \
 -p 0.0.0.0:6881:6881 \
 jesec/rtorrent-flood \
 --port 3001 \
@@ -64,7 +64,7 @@ services:
       - /home/jc/dlconfig:/config
       - /mnt/data0:/data
     ports:
-      - 3001:3001
+      - 127.0.0.1:3001:3001
 
   rtorrent:
     hostname: rtorrent
@@ -78,7 +78,7 @@ services:
       - /home/jc/dlconfig:/config
       - /mnt/data0:/data
     ports:
-      - 6881:6881
+      - 0.0.0.0:6881:6881
 ```
 
 Finally, access Flood and register a user with `/config/.local/share/rtorrent/rtorrent.sock` rTorrent socket path.
