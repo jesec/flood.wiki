@@ -32,7 +32,7 @@ WantedBy=multi-user.target
 ```
 > Here you can append parameters to `flood` in the ExecStart line. See [Configuration](https://github.com/jesec/flood/wiki/Configuration) for a list of available options. Use --\<option\>=\<value\> pairs. I.e 
 ```
-ExecStart=/usr/bin/env flood --host="127.0.0.1" --rthost="127.0.0.1" --rtport=5000 --baseuri="/flood"
+ExecStart=/usr/bin/env flood --host="127.0.0.1" --baseuri="/"
 ```
 
 + Enable Flood service (run at boot)
