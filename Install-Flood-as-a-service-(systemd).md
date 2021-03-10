@@ -13,8 +13,6 @@ sudo useradd --create-home --shell /bin/false download
 
 > See [distribution/shared/flood@.service](https://github.com/jesec/flood/blob/master/distribution/shared/flood%40.service)
 
-> You can append parameters to `flood`.
-
 ```
 [Unit]
 Description=Flood service for %I
@@ -31,6 +29,10 @@ RestartSec=3
 
 [Install]
 WantedBy=multi-user.target
+```
+> Here you can append parameters to `flood` in the ExecStart line. See [Configuration](https://github.com/jesec/flood/wiki/Configuration) for a list of available options. Use --\<option\>=\<value\> pairs. I.e 
+```
+ExecStart=/usr/bin/env flood --host="127.0.0.1" --rthost="127.0.0.1" --rtport=5000 --baseuri="/flood"
 ```
 
 + Enable Flood service (run at boot)
