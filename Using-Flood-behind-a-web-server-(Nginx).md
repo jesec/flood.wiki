@@ -58,10 +58,7 @@ your-domain.com<b>/flood/</b>
 
 Flood frontend uses relative path so there has to be a slash at the end when you access the nested route.
 
-You may configure your web server to redirect users from `/flood` to `/flood/`. It is not covered in depth by this tutorial. However, you can add this line if it suits your needs:
-```
-rewrite ^/flood$ /flood/ permanent;
-```
+You may configure your web server to redirect users from `/flood` to `/flood/`.
 
 Your nginx config should contain these rules:
 
@@ -77,8 +74,8 @@ location /flood/ {
   try_files $uri /flood/index.html;
 }
 
-# redirect users from `/flood` to `/flood/`
-rewrite ^/flood$ /flood/ permanent;
+# redirect from `/flood` to `/flood/`
+rewrite ^/(flood)$ $1/ permanent;
 ```
 
 ## Disable caching for API endpoints
