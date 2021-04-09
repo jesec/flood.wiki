@@ -2,7 +2,7 @@
 
 ### APT
 
-Contains `amd64` builds only.
+Architectures available: `amd64`, `arm64`. 
 
 Add [deb.jesec.io](https://deb.jesec.io) registry
 
