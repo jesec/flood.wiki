@@ -1,6 +1,8 @@
 ## Install Flood on Debian, Ubuntu and derivatives
 
-### apt
+### APT
+
+Contains `amd64` builds only.
 
 Add [deb.jesec.io](https://deb.jesec.io) registry
 
@@ -73,7 +75,7 @@ It should return something like this:
 
 `Flood server starting on http://127.0.0.1:3000.`
 
-Quit Flood with `Ctrl-C`
+Quit Flood with <kbd>Ctrl</kbd>-<kbd>C</kbd>
 
 `flood --help` gives hints about configuration options.
 
