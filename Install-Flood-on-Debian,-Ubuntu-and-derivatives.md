@@ -10,6 +10,8 @@ Add [deb.jesec.io](https://deb.jesec.io) registry
 echo "deb [trusted=yes] https://deb.jesec.io/ devel main" | sudo tee /etc/apt/sources.list.d/jesec.list
 ```
 
+(package in this registry is still 4.7.0, and it need to be updated. please install deb from latest github release)
+
 ***
 
 Install `flood`
