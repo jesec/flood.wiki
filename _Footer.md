@@ -1,1 +1,1 @@
-de
+Why can I edit the wiki?
