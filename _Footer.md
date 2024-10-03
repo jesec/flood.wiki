@@ -1,1 +1,1 @@
-Hi, I'm APT37. Please ensure random people can't just edit your Wiki.
+ 
