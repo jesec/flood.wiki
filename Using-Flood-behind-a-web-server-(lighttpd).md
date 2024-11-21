@@ -1,1 +1,1 @@
-lighttpd tries to buffer event streams fully before serving them to the client, so you should adding `server.stream-response-body = 1` to lighttpd.conf to make flood works as expected.
+lighttpd defaults to buffer event streams fully before serving them to the client, so you should adding `server.stream-response-body = 2` to lighttpd.conf to make flood works as expected.
