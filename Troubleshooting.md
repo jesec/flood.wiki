@@ -8,4 +8,4 @@ If you are running Flood on a host other than your local machine, use `--host` a
 
 ### Flood can't connect to downloader with https protocol even though browser says it has valid certification.
 
-nodejs has a different way to verify tls cert, you will need to include intermediate certs in your http server, which means you should use fullchain cert.
+nodejs has a different way to verify tls cert, you will need to include intermediate certs in your tls certs. For example, le provide a fullchain cert and you should use it.
