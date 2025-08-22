@@ -4,13 +4,11 @@
 
 Architectures available: `amd64`, `arm64`. 
 
-Add [deb.jesec.io](https://deb.jesec.io) registry
+Add the flood-apt-repo.pages.dev repository
 
 ```sh
-echo "deb [trusted=yes] https://deb.jesec.io/ devel main" | sudo tee /etc/apt/sources.list.d/jesec.list
+echo "deb [trusted=yes] https://flood-apt-repo.pages.dev/ devel main" | sudo tee /etc/apt/sources.list.d/flood.list
 ```
-
-**package in this registry is outdated and broken. please install deb from latest github release**
 
 ***
 
