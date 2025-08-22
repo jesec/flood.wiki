@@ -9,7 +9,7 @@ Add the flood-apt-repo.pages.dev repository
 ```sh
 echo "deb [trusted=yes] https://flood-apt-repo.pages.dev/ devel main" | sudo tee /etc/apt/sources.list.d/flood.list
 ```
-
+Note the above repository is [experimental](https://github.com/jesec/flood/issues/843#issuecomment-2622449442) and per the [Debian documentation](https://manpages.debian.org/unstable/apt/sources.list.5.en.html) [trusted=yes] should "only be used in a local and trusted context (if at all) as otherwise security is breached." You may prefer to download the deb from the [releases page](https://github.com/jesec/flood/releases) for manual installation instead.
 ***
 
 Install `flood`
